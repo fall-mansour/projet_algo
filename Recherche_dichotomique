@@ -1,0 +1,58 @@
+#Fonctionnement :
+
+#La recherche dichotomique (ou binaire) consiste à diviser répétitivement en deux un tableau déjà trié 
+# pour localiser une valeur précise : au lieu d'examiner chaque case une par une,
+#  l'algorithme compare la cible avec l'élément situé exactement au milieu. 
+# Si la cible est plus petite, on ignore toute la moitié droite pour recommencer l'opération sur la moitié gauche ;
+#  si elle est plus grande, on ignore la moitié gauche pour se concentrer sur la droite.
+#  En éliminant la moitié des possibilités à chaque étape, cette méthode permet de trouver un élément de manière extrêmement rapide,
+# même dans des bases de données contenant des millions d'entrées
+
+
+def recherche_dichotomique_recursive(tableau, cible, debut, fin, n_colonnes):
+    
+    # Cas de base : si la zone de recherche est vide, l'élément n'existe pas
+    if debut > fin:
+        return None
+
+    # ETAPE 1 : Calcul du milieu
+    milieu = (debut + fin) // 2
+    
+    # ETAPE 2 : Conversion de l'index lineaire en coordonnees (ligne, col)
+    r, c = divmod(milieu, n_colonnes)
+    valeur_milieu = tableau[r][c]
+
+    # ETAPE 3 : Comparaison et appels récursifs
+    if valeur_milieu == cible:
+        # Élément trouvé, on renvoie ses coordonnées
+        return (r, c)
+    
+    elif cible < valeur_milieu:
+        # La cible est plus petite, on cherche dans la moitié inférieure (gauche)
+        return recherche_dichotomique_recursive(tableau, cible, debut, milieu - 1, n_colonnes)
+    
+    else:
+        # La cible est plus grande, on cherche dans la moitié supérieure (droite)
+        return recherche_dichotomique_recursive(tableau, cible, milieu + 1, fin, n_colonnes)
+
+# --- Preparation et Test ---
+# Matrice triée obligatoire
+matrice_triee = [
+    [2,  4,  6],
+    [8,  10, 12],
+    [14, 16, 18]
+]
+
+# Parametres initiaux
+n_rows = len(matrice_triee)
+n_cols = len(matrice_triee[0])
+total = (n_rows * n_cols) - 1
+cible = 14
+
+# Appel de la fonction
+resultat = recherche_dichotomique_recursive(matrice_triee, cible, 0, total, n_cols)
+
+if resultat:
+    print(f"Cible {cible} localisée à : Ligne {resultat[0]}, Colonne {resultat[1]}")
+else:
+    print(f"{cible} est introuvable.")
